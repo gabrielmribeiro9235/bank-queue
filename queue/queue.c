@@ -58,6 +58,11 @@ void destroy(t_queue *queue) {
         return;
     }
 
+    char *elem;
+    while (out(queue, &elem)) {
+        free(elem);
+    }
+
     free(queue->items);
     free(queue);
 }

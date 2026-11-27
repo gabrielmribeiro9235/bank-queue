@@ -24,3 +24,17 @@ t_bank_queue* create_bank_queue() {
 
     return bank_queue;
 }
+
+int in_bank_queue(t_bank_queue *bank_queue, char type, char *name) {
+    if (bank_queue == NULL || name == NULL) {
+        return 0;
+    }
+
+    if (type == 'g') {
+        return in(bank_queue->general, name);
+    } else if (type == 'p') {
+        return in(bank_queue->priority, name);
+    } else {
+        return 0;
+    }
+}

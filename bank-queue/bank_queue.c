@@ -54,3 +54,13 @@ int out_bank_queue(t_bank_queue *bank_queue, char **elem) {
         return 1;
     }
 }
+
+void destroy_bank_queue(t_bank_queue *bank_queue) {
+    if (bank_queue == NULL) {
+        return;
+    }
+
+    destroy(bank_queue->general);
+    destroy(bank_queue->priority);
+    free(bank_queue);
+}

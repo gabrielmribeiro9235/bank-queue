@@ -10,7 +10,7 @@ typedef struct {
 
 t_bank_queue *create_bank_queue();
 int in_bank_queue(t_bank_queue*, char, char*);
-int out_bank_queue(t_bank_queue*, char**);
+char out_bank_queue(t_bank_queue*, char**);
 void destroy_bank_queue(t_bank_queue*);
 
 #endif

@@ -1,19 +1,16 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include"queue.h"
+#define INITIAL_SIZE 10
 
-t_queue* create_queue(int max) {
-    if (max <= 0) {
-        return NULL;
-    }
-
+t_queue* create_queue() {
     t_queue *queue = malloc(sizeof(t_queue));
 
     if (queue == NULL) {
         return NULL;
     }
 
-    queue->items = malloc(sizeof(char*) * max);
+    queue->items = malloc(sizeof(char*) * INITIAL_SIZE);
 
     if (queue->items == NULL) {
         free(queue);
@@ -23,7 +20,7 @@ t_queue* create_queue(int max) {
     queue->begin = 0;
     queue->end = -1;
     queue->size = 0;
-    queue->max = max;
+    queue->max = INITIAL_SIZE;
 
     return queue;
 }

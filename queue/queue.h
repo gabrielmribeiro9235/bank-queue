@@ -9,7 +9,7 @@ typedef struct {
     char **items;
 } t_queue;
 
-t_queue* create_queue(int);
+t_queue* create_queue();
 void destroy(t_queue*);
 int is_empty(t_queue*);
 int is_full(t_queue*);

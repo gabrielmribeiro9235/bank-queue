@@ -16,6 +16,5 @@ int is_full(t_queue*);
 int size(t_queue*);
 int in(t_queue*, int);
 int out(t_queue*, int*);
-void print_queue(t_queue*);
 
 #endif

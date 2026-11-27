@@ -44,15 +44,19 @@ char out_bank_queue(t_bank_queue *bank_queue, char **elem) {
         return '\0';
     }
 
-    if (is_empty(bank_queue->priority) || bank_queue->priority_in_sequence == 3) {
+    if (!is_empty(bank_queue->general) && (bank_queue->priority_in_sequence >= 3 || is_empty(bank_queue->priority))) {
         out(bank_queue->general, elem);
         bank_queue->priority_in_sequence = 0;
         return 'g';
-    } else {
+    }
+
+    if (!is_empty(bank_queue->priority)) {
         out(bank_queue->priority, elem);
         bank_queue->priority_in_sequence++;
         return 'p';
     }
+
+    return '\0';
 }
 
 void destroy_bank_queue(t_bank_queue *bank_queue) {

@@ -13,7 +13,7 @@ t_queue* create_queue(int max) {
         return NULL;
     }
 
-    queue->items = malloc(sizeof(int) * max);
+    queue->items = malloc(sizeof(char*) * max);
 
     if (queue->items == NULL) {
         free(queue);
@@ -49,7 +49,7 @@ int size(t_queue *queue) {
     return queue == NULL ? 0 : queue->size;
 }
 
-int in(t_queue *queue, int elem) {
+int in(t_queue *queue, char *elem) {
     if (is_full(queue)) {
         return 0;
     }
@@ -61,7 +61,7 @@ int in(t_queue *queue, int elem) {
     return 1;
 }
 
-int out(t_queue *queue, int *elem) {
+int out(t_queue *queue, char **elem) {
     if (is_empty(queue) || elem == NULL) {
         return 0;
     }

@@ -3,6 +3,34 @@
 #include"queue.h"
 #define INITIAL_SIZE 10
 
+static int increase_queue_size(t_queue *queue) {
+    if (queue == NULL) {
+        return 0;
+    }
+
+    char **new_items = malloc(sizeof(char*) * queue->max * 2);
+
+    if (new_items == NULL) {
+        return 0;
+    }
+
+    int new_end = -1;
+    int new_begin = 0;
+
+    for (int i = 0; i < queue->size; i++) {
+        int current_index = (queue->begin + i) % queue->max;
+        new_items[++new_end] = queue->items[current_index];
+    }
+
+    queue->begin = new_begin;
+    queue->end = new_end;
+    queue->max *= 2;
+    free(queue->items);
+    queue->items = new_items;
+
+    return 1;
+}
+
 t_queue* create_queue() {
     t_queue *queue = malloc(sizeof(t_queue));
 
@@ -47,7 +75,7 @@ int size(t_queue *queue) {
 }
 
 int in(t_queue *queue, char *elem) {
-    if (is_full(queue)) {
+    if (is_full(queue) && !increase_queue_size(queue)) {
         return 0;
     }
 
